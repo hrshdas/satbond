@@ -51,10 +51,10 @@ export default function Footer() {
               precise bonding. Made in India.
             </p>
             <a
-              href="mailto:info@satbond.in"
-              className="inline-block py-2 font-semibold hover:text-brand-yellow"
+              href="mailto:customercaresatbond@gmail.com"
+              className="inline-block max-w-full break-all py-2 text-sm font-semibold hover:text-brand-yellow"
             >
-              info@satbond.in
+              customercaresatbond@gmail.com
             </a>
             <EnquiryLink className="flex min-h-11 w-fit flex-wrap items-center gap-x-2 text-sm hover:underline">
               <span className="font-semibold text-brand-yellow">WhatsApp</span>
@@ -101,7 +101,7 @@ export default function Footer() {
           <p>© 2026 SATBOND. All Rights Reserved.</p>
           <a
             className="py-2 underline underline-offset-4 hover:text-white"
-            href="mailto:info@satbond.in?subject=Request%20for%20privacy%2C%20terms%20and%20refund%20policies"
+            href="mailto:customercaresatbond@gmail.com?subject=Request%20for%20privacy%2C%20terms%20and%20refund%20policies"
           >
             Request privacy, terms and refund policies by email
           </a>
