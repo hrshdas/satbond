@@ -27,7 +27,7 @@ export const companyLinks: Destination[] = [
   { label: "Technology", href: "#technology" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Become a Dealer", href: "#become-a-dealer" },
-  { label: "Contact", href: "#contact", keywords: "email enquiry WhatsApp Instagram YouTube" },
+  { label: "Contact", href: "#contact", keywords: "email enquiry WhatsApp Instagram Facebook YouTube" },
 ]
 const destinations = [
   ...productLinks,
