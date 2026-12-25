@@ -7,7 +7,7 @@ export const APPS = [
     label: 'Wood & MDF',
     description:
       'Clean, reliable bonding for furniture, cabinetry and professional woodworking. SATBOND delivers the precision and hold that master craftsmen demand.',
-    product: 'HV Gel / Woodfill',
+    product: 'SATBOND Gel Glue / Woodfill',
     image: 'https://images.unsplash.com/photo-1621295693450-080546d2ec8e?w=1200&h=800&fit=crop&auto=format',
   },
   {
@@ -31,7 +31,7 @@ export const APPS = [
     label: 'Automotive',
     description:
       'Precision bonding solutions for automotive components and repairs. Engineered for performance under heat, vibration and mechanical stress.',
-    product: 'HV Gel / Spray Activator',
+    product: 'SATBOND Gel Glue / Spray Activator',
     image: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1200&h=800&fit=crop&auto=format',
   },
   {
@@ -39,7 +39,7 @@ export const APPS = [
     label: 'PVC & Plastic',
     description:
       'Strong, clean bonding for PVC pipes, plastic components and polymer surfaces. Works where ordinary adhesives fail to grip.',
-    product: 'One Drop / HV Gel',
+    product: 'One Drop / SATBOND Gel Glue',
     image: 'https://images.unsplash.com/photo-1666634157070-6fd830fb5672?w=1200&h=800&fit=crop&auto=format',
   },
   {

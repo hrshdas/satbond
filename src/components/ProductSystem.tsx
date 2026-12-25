@@ -122,7 +122,7 @@ export default function ProductSystem({
             </a>
           </div>
           <div className="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
-            <div className="grid grid-cols-2 gap-px bg-slate-200 sm:grid-cols-3 xl:grid-cols-9">
+            <div className="grid grid-cols-2 gap-px bg-slate-200 sm:grid-cols-4 xl:grid-cols-8">
               {PRODUCTS.map((p, i) => (
                 <button
                   type="button"
@@ -130,7 +130,7 @@ export default function ProductSystem({
                   id={"product-" + p.tab.replaceAll(" ", "-")}
                   aria-pressed={activeIdx === i}
                   onClick={() => handleSelect(i)}
-                  className="last:col-span-2 sm:last:col-span-1 min-h-12 cursor-pointer bg-white px-2 py-3 text-xs font-semibold text-navy hover:bg-soft-bg aria-pressed:bg-navy aria-pressed:text-brand-yellow"
+                  className="min-h-12 cursor-pointer bg-white px-2 py-3 text-xs font-semibold text-navy hover:bg-soft-bg aria-pressed:bg-navy aria-pressed:text-brand-yellow"
                 >
                   {p.tab}
                 </button>

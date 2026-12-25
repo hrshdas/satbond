@@ -156,7 +156,7 @@ export default function Hero({ onSlide }: { onSlide: (name: string) => void }) {
             />
             <div aria-live={paused ? "polite" : "off"}>
               <div className="text-[11px] font-semibold tracking-widest text-slate-400">
-                <span className="text-brand-yellow">{String(index + 1).padStart(2, "0")}</span> / {count}
+                <span className="text-brand-yellow">{String(index + 1).padStart(2, "0")}</span> / {String(count).padStart(2, "0")}
               </div>
               <div className="mt-1 grid grid-cols-1 font-display text-sm font-bold sm:text-lg">
                 {/* Reserve the tallest caption at the current width and font size. */}

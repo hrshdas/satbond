@@ -7,7 +7,7 @@ const pages = [
   "Cover",
   "Product and size guide",
   "Instant adhesives",
-  "Gels and wood repair",
+  "Gel glue and wood repair",
   "Footwear and workshop sprays",
   "Nail Glue",
 ]
@@ -95,7 +95,7 @@ export default function Catalogue({ ref: handle }: { ref: Ref<CatalogueHandle> }
             CATALOGUE.
           </h2>
           <p className="mb-8 max-w-md text-[15px] leading-7 text-muted">
-            Compare all ten SATBOND products, including pack sizes,
+            Compare all nine SATBOND products, including pack sizes,
             applications and listed prices.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -116,7 +116,7 @@ export default function Catalogue({ ref: handle }: { ref: Ref<CatalogueHandle> }
             </button>
             <Download />
           </div>
-          <p className="mt-4 text-xs text-slate-500">PDF · {pages.length} pages · 5.1 MB</p>
+          <p className="mt-4 text-xs text-slate-500">PDF · {pages.length} pages · 4.6 MB</p>
           <a
             href="#products"
             className="mt-5 inline-block text-sm font-semibold text-navy underline underline-offset-4"

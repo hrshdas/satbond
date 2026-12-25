@@ -28,7 +28,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    tab: "Blue · No Whiteness",
+    tab: "V7 No Whiteness",
     name: "V7 No Whiteness",
     description:
       "Choose the blue pack for joints where a white residue would show. This fast-acting cyanoacrylate adhesive forms a strong bond in seconds with a single drop.",
@@ -37,8 +37,8 @@ export const PRODUCTS: Product[] = [
     images: [["no-whiteness", "Blue and white V7 instant glue packaging"]],
   },
   {
-    tab: "Red · Multi Purpose",
-    name: "Multi Purpose Red",
+    tab: "SATBOND Multi Purpose",
+    name: "SATBOND Multi Purpose",
     description:
       "The red-label One Drop Instant Adhesive is a fast-acting cyanoacrylate for strong, long-lasting industrial bonds.",
     packs: ["8 ml", "10 ml", "12 ml", "15 ml", "20 ml", "50 ml"],
@@ -53,17 +53,8 @@ export const PRODUCTS: Product[] = [
     images: [["red", "Red SATBOND label and yellow cap, 50 ml"]],
   },
   {
-    tab: "Gel Adhesive",
-    name: "Instant Gel Adhesive",
-    description:
-      "The non-drip gel stays in place while you fit furniture panels. It bonds laminates to MDF in seconds and works indoors and outdoors.",
-    packs: ["20 ml"],
-    uses: ["Furniture", "Laminates", "MDF"],
-    images: [["gel-adhesive", "Non-drip gel with laminate samples"]],
-  },
-  {
-    tab: "HV Gel",
-    name: "HV Gel Glue",
+    tab: "SATBOND Gel Glue",
+    name: "SATBOND Gel Glue",
     description:
       "A high-viscosity adhesive for woodworking. The thick gel gives you control when bonding boards and decorative laminates and sets quickly for a lasting hold.",
     packs: ["20 g", "50 g", "125 g", "250 g"],
