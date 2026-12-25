@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useInView } from '../hooks/useInView'
-import SatbondBottle from './SatbondBottle'
+import { V7Pack } from './HeroPack'
 
 const STEPS = [
   {
@@ -31,13 +31,13 @@ const STEPS = [
 
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
-  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true)
+  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 && window.innerHeight >= 840 : true)
   const userInteractedRef = useRef<number>(0)
   const sectionRef = useRef<HTMLElement>(null)
   const { ref, inView } = useInView()
 
   useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024)
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024 && window.innerHeight >= 840)
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
@@ -89,7 +89,7 @@ export default function HowItWorks() {
 
       window.scrollTo({
         top: targetScroll,
-        behavior: 'smooth',
+        behavior: 'auto',
       })
     }
   }
@@ -111,10 +111,10 @@ export default function HowItWorks() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: isDesktop ? '1.5rem 0' : '4rem 0',
+          padding: isDesktop ? '4.5rem 0 0' : 'var(--section-space) 0',
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-14 w-full">
+        <div className="site-shell">
 
           {/* Header */}
           <div className={`reveal ${inView ? 'in-view' : ''}`} style={{ marginBottom: '2.5rem' }}>
@@ -122,7 +122,7 @@ export default function HowItWorks() {
               <div className="yellow-bar" />
               <span className="eyebrow">Process</span>
             </div>
-            <h2 className="heading-section" style={{ fontSize: 'clamp(36px, 4.5vw, 54px)', color: '#082B59' }}>
+            <h2 className="heading-section" style={{ fontSize: 'var(--section-title)', color: 'var(--color-navy)' }}>
               THREE STEPS. ONE STRONG BOND.
             </h2>
           </div>
@@ -130,7 +130,7 @@ export default function HowItWorks() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: isDesktop ? '1fr 1.5fr' : '1fr',
+              gridTemplateColumns: isDesktop ? '1fr 1.5fr' : 'minmax(0, 1fr)',
               gap: isDesktop ? '3.5rem' : '2rem',
               alignItems: 'center',
             }}
@@ -139,43 +139,28 @@ export default function HowItWorks() {
 
             {/* Steps list with smooth animated progress bar */}
             <div style={{ position: 'relative' }}>
-              {/* Animated step connection line */}
-              <div
-                style={{
-                  position: 'absolute',
-                  left: '20px',
-                  top: '28px',
-                  bottom: '28px',
-                  width: '3px',
-                  background: 'rgba(8,43,89,0.08)',
-                  borderRadius: '2px',
-                  zIndex: 0,
-                }}
-              >
-                <div
-                  style={{
-                    width: '100%',
-                    height: `${((active + 1) / STEPS.length) * 100}%`,
-                    background: '#FFD900',
-                    borderRadius: '2px',
-                    transition: 'height 0.45s cubic-bezier(0.16,1,0.3,1)',
-                  }}
-                />
-              </div>
-
               {STEPS.map((s, i) => (
                 <div
                   key={s.id}
+                  className="process-step"
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={active === i}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      handleSelect(i)
+                    }
+                  }}
+                  data-complete={i <= active}
                   onClick={() => handleSelect(i)}
                   style={{
                     position: 'relative',
-                    zIndex: 1,
-                    borderTop: '1px solid rgba(8,43,89,0.08)',
-                    padding: '1.5rem 0 1.5rem 1.25rem',
+                    borderTop: '1px solid rgba(3,59,159,0.08)',
+                    padding: 'clamp(1rem, 2vw, 1.5rem) 0 clamp(1rem, 2vw, 1.5rem) 1rem',
                     cursor: 'pointer',
                     opacity: (i === active || !isDesktop) ? 1 : 0.45,
-                    transition: 'opacity 0.4s ease, transform 0.4s ease',
-                    transform: i === active ? 'translateX(6px)' : 'translateX(0)',
+                    transition: 'opacity 0.4s ease',
                   }}
                   onMouseEnter={e => {
                     if (i !== active && isDesktop) e.currentTarget.style.opacity = '0.75'
@@ -184,16 +169,18 @@ export default function HowItWorks() {
                     if (i !== active && isDesktop) e.currentTarget.style.opacity = '0.45'
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
+                  <div style={{ display: 'flex', gap: 'clamp(0.625rem, 1.5vw, 1.25rem)', alignItems: 'flex-start' }}>
                     {/* Step number */}
                     <span
                       style={{
                         fontFamily: 'Manrope, sans-serif',
                         fontWeight: 900,
-                        fontSize: '44px',
+                        fontSize: 'clamp(28px, 4vw, 44px)',
+                        width: '1.4em',
+                        fontVariantNumeric: 'tabular-nums',
                         lineHeight: 1,
                         letterSpacing: '-0.04em',
-                        color: i === active ? '#FFD900' : '#082B59',
+                        color: i === active ? 'var(--color-brand-yellow)' : 'var(--color-navy)',
                         transition: 'color 0.35s ease, transform 0.35s ease',
                         transform: i === active ? 'scale(1.08)' : 'scale(1)',
                         flexShrink: 0,
@@ -208,7 +195,7 @@ export default function HowItWorks() {
                           fontFamily: 'Manrope, sans-serif',
                           fontWeight: 800,
                           fontSize: '1.25rem',
-                          color: '#082B59',
+                          color: 'var(--color-navy)',
                           letterSpacing: '-0.02em',
                           marginBottom: '0.35rem',
                           transition: 'color 0.3s ease',
@@ -224,26 +211,29 @@ export default function HowItWorks() {
                       <div
                         style={{
                           overflow: 'hidden',
-                          maxHeight: (i === active || !isDesktop) ? '200px' : '0',
+                          display: 'grid',
+                          gridTemplateRows: (i === active || !isDesktop) ? '1fr' : '0fr',
                           opacity: (i === active || !isDesktop) ? 1 : 0,
                           transform: (i === active || !isDesktop) ? 'translateY(0)' : 'translateY(-6px)',
-                          transition: 'max-height 0.45s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease, transform 0.4s ease',
+                          transition: 'grid-template-rows 0.45s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease, transform 0.4s ease',
                         }}
                       >
+                        <div className="overflow-hidden">
                         <div
                           style={{
                             marginTop: '0.75rem',
-                            borderLeft: '3px solid #FFD900',
+                            borderLeft: '3px solid var(--color-brand-yellow)',
                             paddingLeft: '0.875rem',
                             fontSize: '0.8125rem',
                             color: '#101828',
                             lineHeight: 1.65,
-                            background: 'rgba(255,217,0,0.06)',
+                            background: 'rgba(253,210,4,0.06)',
                             padding: '0.65rem 0.875rem',
                             borderRadius: '0 4px 4px 0',
                           }}
                         >
                           {s.detail}
+                        </div>
                         </div>
                       </div>
                     </div>
@@ -251,7 +241,7 @@ export default function HowItWorks() {
                 </div>
               ))}
               {/* Bottom border */}
-              <div style={{ borderTop: '1px solid rgba(8,43,89,0.08)' }} />
+              <div style={{ borderTop: '1px solid rgba(3,59,159,0.08)' }} />
             </div>
 
             {/* Visual section with cross-fade image transition */}
@@ -263,12 +253,12 @@ export default function HowItWorks() {
                 background: '#F6F7F8',
                 aspectRatio: '4/3',
                 maxHeight: '440px',
-                boxShadow: '0 16px 40px rgba(8,43,89,0.1)',
+                boxShadow: '0 16px 40px rgba(3,59,159,0.1)',
               }}
             >
               {/* Cross-fading background images */}
               {STEPS.map((s, i) => (
-                <img
+                <img loading="lazy" onError={event => { event.currentTarget.hidden = true }}
                   key={s.id}
                   src={s.image}
                   alt={s.title}
@@ -290,7 +280,7 @@ export default function HowItWorks() {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(to top, rgba(4,26,56,0.82) 0%, rgba(4,26,56,0.12) 60%)',
+                  background: 'linear-gradient(to top, rgba(3,38,107,0.82) 0%, rgba(3,38,107,0.12) 60%)',
                 }}
               />
 
@@ -311,11 +301,9 @@ export default function HowItWorks() {
                   zIndex: 2,
                 }}
               >
-                <div style={{ width: '24px', height: '48px' }}>
-                  <SatbondBottle />
-                </div>
+                <V7Pack width={34} />
                 <div>
-                  <div style={{ fontSize: '0.625rem', fontWeight: 800, color: '#003E92', fontFamily: 'Manrope, sans-serif' }}>
+                  <div style={{ fontSize: '0.625rem', fontWeight: 800, color: 'var(--color-navy)', fontFamily: 'Manrope, sans-serif' }}>
                     SATBOND V7
                   </div>
                   <div style={{ fontSize: '0.5625rem', color: '#667085', fontWeight: 500 }}>
@@ -362,7 +350,7 @@ export default function HowItWorks() {
                 <span style={{ fontSize: '0.5625rem', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif' }}>
                   Step {step.id}
                 </span>
-                <span style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 800, fontSize: '1.125rem', color: '#FFD900', letterSpacing: '-0.01em' }}>
+                <span style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 800, fontSize: '1.125rem', color: 'var(--color-brand-yellow)', letterSpacing: '-0.01em' }}>
                   {step.verb}
                 </span>
               </div>
@@ -372,9 +360,11 @@ export default function HowItWorks() {
                 style={{
                   position: 'absolute',
                   top: '1.25rem',
-                  right: '1.25rem',
+                  right: '0.75rem',
+                  height: '64px',
+                  alignItems: 'center',
                   display: 'flex',
-                  gap: '6px',
+                  gap: '2px',
                   zIndex: 2,
                 }}
               >
@@ -382,16 +372,9 @@ export default function HowItWorks() {
                   <button
                     key={i}
                     onClick={() => handleSelect(i)}
-                    style={{
-                      width: i === active ? '24px' : '6px',
-                      height: '6px',
-                      borderRadius: '3px',
-                      background: i === active ? '#FFD900' : 'rgba(255,255,255,0.4)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      transition: 'width 0.35s ease, background 0.35s ease',
-                      padding: 0,
-                    }}
+                    aria-label={`Show step ${i + 1}`}
+                    aria-pressed={active === i}
+                    className="step-dot"
                   />
                 ))}
               </div>

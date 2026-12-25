@@ -35,11 +35,11 @@ export default function Professionals() {
   const { ref, inView } = useInView()
 
   return (
-    <section
+    <section id="about"
       ref={ref as React.RefObject<HTMLElement>}
-      style={{ padding: '6rem 0', background: '#F6F7F8' }}
+      style={{ padding: 'var(--section-space) 0', background: '#F6F7F8' }}
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div className="site-shell">
 
         {/* Header */}
         <div
@@ -50,7 +50,7 @@ export default function Professionals() {
               <div className="yellow-bar" />
               <span className="eyebrow">Trusted By</span>
             </div>
-            <h2 className="heading-section" style={{ fontSize: 'clamp(36px, 5vw, 60px)', color: '#082B59' }}>
+            <h2 className="heading-section" style={{ fontSize: 'var(--section-title)', color: 'var(--color-navy)' }}>
               TRUSTED BY<br />PEOPLE WHO<br />BUILD.
             </h2>
           </div>
@@ -72,7 +72,7 @@ export default function Professionals() {
           {PROS.map((p, i) => (
             <div
               key={p.id}
-              className={`reveal ${p.offset ? 'lg:mt-10' : ''} ${inView ? 'in-view' : ''}`}
+              className={`reveal ${inView ? 'in-view' : ''}`}
               style={{
                 transitionDelay: `${i * 90}ms`,
               }}
@@ -81,8 +81,8 @@ export default function Professionals() {
                 style={{
                   position: 'relative',
                   overflow: 'hidden',
-                  borderRadius: '2px',
-                  background: '#082B59',
+                  borderRadius: '14px',
+                  background: 'var(--color-navy)',
                   cursor: 'default',
                 }}
                 className="group"
@@ -96,8 +96,8 @@ export default function Professionals() {
                 }}
               >
                 {/* Photo */}
-                <div style={{ aspectRatio: '3/4' }}>
-                  <img
+                <div style={{ aspectRatio: 'var(--portrait-ratio)' }}>
+                  <img loading="lazy" onError={event => { event.currentTarget.hidden = true }}
                     src={p.image}
                     alt={p.label}
                     style={{
@@ -116,7 +116,7 @@ export default function Professionals() {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(to top, rgba(4,26,56,0.85) 0%, rgba(4,26,56,0.2) 55%, transparent 100%)',
+                    background: 'linear-gradient(to top, rgba(3,38,107,0.85) 0%, rgba(3,38,107,0.2) 55%, transparent 100%)',
                   }}
                 />
 
@@ -131,7 +131,7 @@ export default function Professionals() {
                   }}
                 >
                   {/* Yellow accent line */}
-                  <div style={{ width: '20px', height: '1.5px', background: '#FFD900', marginBottom: '0.5rem' }} />
+                  <div style={{ width: '20px', height: '1.5px', background: 'var(--color-brand-yellow)', marginBottom: '0.5rem' }} />
                   <h3
                     style={{
                       fontFamily: 'Manrope, sans-serif',
@@ -144,7 +144,7 @@ export default function Professionals() {
                   >
                     {p.label}
                   </h3>
-                  <p style={{ fontSize: '0.6875rem', color: 'rgba(255,255,255,0.55)', fontFamily: 'Inter, sans-serif' }}>
+                  <p style={{ fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', fontFamily: 'Inter, sans-serif' }}>
                     {p.tagline}
                   </p>
                 </div>

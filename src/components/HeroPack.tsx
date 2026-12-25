@@ -1,0 +1,119 @@
+import { useId } from "react"
+// Geometry in the original poster's pixel coordinates. The viewBox sets the
+// framing independently of the outline, which follows the printed pack.
+const frames: Record<string, [number, number, string, string]> = {
+  "/products/nail-glue-20g.png": [
+    1199,
+    1312,
+    "406 70 391 1092",
+    "M539 104Q540 94 599 95Q654 93 657 103L694 375Q703 378 703 390L705 458L714 461L714 569L702 575Q773 590 773 650L772 1076Q767 1129 712 1131Q601 1140 477 1129Q439 1125 433 1074L430 648Q433 596 500 576L487 571L486 465L495 461L497 386L506 375Z",
+  ],
+  "/products/nail-glue-2g.png": [
+    1254,
+    1254,
+    "111 747 1048 294",
+    "M132 790L174 767L1114 776L1138 789L1137 1015L1126 1020L143 1020L132 1014Z",
+  ],
+  "/products/v7-red-cap.png": [
+    1122,
+    1402,
+    "397 247 707 1080",
+    "M688 280L1052 268L1086 294L1083 1262L1054 1301L718 1292Q701 1292 696 1286Q688 1306 663 1307Q565 1314 456 1305Q418 1303 418 1260L418 900Q417 840 498 830L498 821L487 820L489 735Q489 728 500 728L508 632L548 417Q550 409 586 413L623 630L633 727Q644 727 644 739L645 820L634 821L634 830Q663 834 687 849Z",
+  ],
+  "/products/no-whiteness.png": [
+    1254,
+    1254,
+    "479 418 758 680",
+    "M507 478L921 442L965 451L984 617L984 897Q986 809 1045 764L1043 698L1049 692L1094 472Q1104 456 1114 472L1144 691L1150 698L1146 763Q1194 810 1201 905Q1208 990 1193 1050Q1187 1070 1167 1071L1040 1074Q1016 1074 1007 1058L963 1067L505 1031Z",
+  ],
+  "/products/red.png": [
+    1024,
+    1536,
+    "34 296 946 943",
+    "M60 816L651 792Q662 792 663 802L666 1165L54 1200Z M784 345Q787 321 816 331L862 666L863 778L853 781L854 797Q947 803 949 909L950 1135Q946 1204 891 1209Q801 1217 721 1201Q673 1191 672 1141L681 903Q683 809 765 797L765 781L755 778L758 658Z",
+  ],
+  "/products/gel-adhesive.png": [
+    900,
+    1600,
+    "434 450 351 935",
+    "M597 480Q600 468 631 477L659 661L669 772L679 776L680 842L691 846L692 877Q761 889 764 953L763 1290Q762 1351 714 1357Q602 1370 509 1356Q453 1349 453 1291L454 948Q454 888 538 879L538 847L544 841L544 778L553 772L564 662Z",
+  ],
+  "/products/hv-gel.png": [
+    900,
+    1600,
+    "42 427 373 569",
+    "M59 466L90 449L207 448L229 456L226 956L85 974Z M323 481Q325 470 343 474L365 603L369 626L369 655L364 661Q400 675 397 734L395 919Q391 967 329 969Q267 967 267 928L271 715Q273 676 300 659L300 630L306 623Z",
+  ],
+  "/products/woodfill.png": [
+    1145,
+    1374,
+    "111 140 413 957",
+    "M273 176Q275 163 291 165Q312 164 312 177L314 215Q345 187 353 221Q356 247 320 259L318 286L340 386L354 391L357 476L347 482L348 495Q492 507 490 598L487 968Q488 1059 422 1066Q295 1077 201 1063Q136 1059 136 966L132 594Q134 514 221 500L259 494L259 482L246 477L247 395L259 388L278 289L276 260Q248 249 256 223Q261 210 274 218Z",
+  ],
+  "/spray-activator.png": [
+    900,
+    1600,
+    "305 413 293 875",
+    "M393 451Q394 431 446 435Q506 433 508 448L518 584L524 592L526 683L518 686L519 699Q576 712 576 766L576 1219Q575 1254 544 1258Q449 1270 359 1257Q325 1254 325 1217L326 770Q326 714 381 700L381 688L375 683L376 592L385 586Z",
+  ],
+  "/adhesive-remover.png": [
+    1254,
+    1254,
+    "493 72 390 1140",
+    "M627 119Q630 99 683 99Q755 97 758 112L764 286L777 299L782 401L770 415L775 435Q852 465 853 554L855 1102Q854 1174 782 1180Q685 1193 590 1177Q523 1166 522 1104L523 554Q524 466 604 438L605 416L594 407L598 303L615 289Z",
+  ],
+  "/shoe-grade/packaging.png": [
+    539,
+    410,
+    "53 11 412 312",
+    "M67 73L308 61L341 75L340 285L93 309L67 288Z M404 24L411 24L420 103L431 106L433 149Q450 153 450 180L451 273Q451 296 409 296Q365 295 364 276L366 176Q367 154 383 151L384 107L395 103Z",
+  ],
+}
+
+export default function HeroPack({
+  src,
+  name,
+  active = true,
+  className = "hero-photo",
+}: {
+  src: string
+  name: string
+  active?: boolean
+  className?: string
+}) {
+  const [width, height, viewBox, path] = frames[src]
+  const id = useId()
+  return (
+    <svg
+      className={className}
+      aria-hidden={!active}
+      role="img"
+      aria-label={name}
+      viewBox={viewBox}
+    >
+      <defs>
+        <clipPath id={id}>
+          <path d={path} />
+        </clipPath>
+      </defs>
+      <image
+        href={src}
+        width={width}
+        height={height}
+        clipPath={`url(#${id})`}
+      />
+    </svg>
+  )
+}
+
+export function V7Pack({ width }: { width: number }) {
+  return (
+    <div style={{ width, flexShrink: 0 }}>
+      <HeroPack
+        src="/products/v7-red-cap.png"
+        name="SATBOND V7 Multi Purpose bottle and box"
+        className="v7-pack block w-full"
+      />
+    </div>
+  )
+}

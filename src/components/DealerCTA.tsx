@@ -1,3 +1,4 @@
+import { dealerEnquiry } from "./WhatsApp"
 import { useInView } from '../hooks/useInView'
 
 const BENEFITS = ['Attractive Margins', 'Growing Demand', 'Marketing Support', 'Pan-India Supply']
@@ -17,8 +18,8 @@ export default function DealerCTA() {
       id="become-a-dealer"
       ref={ref as React.RefObject<HTMLElement>}
       style={{
-        padding: '6rem 0',
-        background: '#041A38',
+        padding: 'var(--section-space) 0',
+        background: 'var(--color-navy-deep)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -44,18 +45,18 @@ export default function DealerCTA() {
           width: '600px',
           height: '600px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,217,0,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(253,210,4,0.06) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
 
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-14" style={{ position: 'relative' }}>
+      <div className="site-shell" style={{ position: 'relative' }}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
           {/* Left */}
           <div className={`reveal ${inView ? 'in-view' : ''}`}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-[#FFD900] text-xs font-bold font-['Manrope'] mb-4">
-              <img src="/mascot-elephant.jpg" alt="Mascot" className="w-5 h-5 rounded-full object-cover border border-amber-400/40" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-yellow/15 border border-brand-yellow/30 text-brand-yellow text-xs font-bold font-['Manrope'] mb-4">
+              <img src="/mascot-elephant.jpg" alt="Mascot" className="w-5 h-5 rounded-full object-cover border border-brand-yellow/40" />
               <span>SATBOND Mighty Mascot Approved</span>
             </div>
             <div className="flex items-center gap-3 mb-5">
@@ -66,7 +67,7 @@ export default function DealerCTA() {
                   fontWeight: 500,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.4)',
+                  color: 'rgba(255,255,255,0.72)',
                   fontFamily: 'Inter, sans-serif',
                 }}
               >
@@ -76,25 +77,25 @@ export default function DealerCTA() {
 
             <h2
               className="heading-section"
-              style={{ fontSize: 'clamp(38px, 5vw, 58px)', color: '#fff', marginBottom: '1.25rem' }}
+              style={{ fontSize: 'var(--section-title)', color: '#fff', marginBottom: '1.25rem' }}
             >
               WANT SATBOND<br />IN YOUR CITY?
             </h2>
 
-            <p style={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.75, fontSize: '0.9375rem', marginBottom: '2.5rem', maxWidth: '440px' }}>
+            <p style={{ color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, fontSize: '0.9375rem', marginBottom: '2.5rem', maxWidth: '440px' }}>
               Partner with a growing adhesive brand and bring professional bonding solutions to your market. We support our dealers every step of the way.
             </p>
 
             {/* Benefits */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {BENEFITS.map((b) => (
-                <div key={b} style={{ display: 'flex', items: 'center', gap: '0.625rem' }}>
+                <div key={b} style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
                   <div
                     style={{
                       width: '6px',
                       height: '6px',
                       borderRadius: '50%',
-                      background: '#FFD900',
+                      background: 'var(--color-brand-yellow)',
                       flexShrink: 0,
                     }}
                   />
@@ -105,7 +106,7 @@ export default function DealerCTA() {
               ))}
             </div>
 
-            <a href="#contact" className="btn-yellow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem' }}>
+            <a href={dealerEnquiry} target="_blank" rel="noopener noreferrer" className="btn-yellow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem' }}>
               Become a Dealer
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                 <path d="M2 7.5h11M8 3l4.5 4.5L8 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -123,8 +124,8 @@ export default function DealerCTA() {
                 <div
                   key={s.label}
                   style={{
-                    background: '#041A38',
-                    padding: '2.5rem 2rem',
+                    background: 'var(--color-navy-deep)',
+                    padding: 'clamp(1.25rem, 4vw, 2.5rem) clamp(0.875rem, 3vw, 2rem)',
                     borderRight: i % 2 === 0 ? '1px solid rgba(255,255,255,0.07)' : 'none',
                     borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none',
                   }}
@@ -133,8 +134,8 @@ export default function DealerCTA() {
                     style={{
                       fontFamily: 'Manrope, sans-serif',
                       fontWeight: 900,
-                      fontSize: '2.75rem',
-                      color: '#FFD900',
+                      fontSize: 'clamp(1.75rem, 7vw, 2.75rem)',
+                      color: 'var(--color-brand-yellow)',
                       letterSpacing: '-0.04em',
                       lineHeight: 1,
                       marginBottom: '0.5rem',
@@ -142,7 +143,7 @@ export default function DealerCTA() {
                   >
                     {s.value}
                   </div>
-                  <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.45)', fontWeight: 500 }}>
+                  <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.72)', fontWeight: 500 }}>
                     {s.label}
                   </div>
                 </div>
@@ -154,7 +155,7 @@ export default function DealerCTA() {
               style={{
                 marginTop: '1rem',
                 fontSize: '0.6875rem',
-                color: 'rgba(255,255,255,0.3)',
+                color: 'rgba(255,255,255,0.72)',
                 lineHeight: 1.6,
                 fontFamily: 'Inter, sans-serif',
               }}

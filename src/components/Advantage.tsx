@@ -47,7 +47,7 @@ export default function Advantage() {
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      style={{ padding: '6rem 0', background: '#082B59', position: 'relative', overflow: 'hidden' }}
+      style={{ padding: 'var(--section-space) 0', background: 'var(--color-navy)', position: 'relative', overflow: 'hidden' }}
     >
       {/* Background watermark */}
       <div
@@ -68,7 +68,7 @@ export default function Advantage() {
         06
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 relative z-10">
+      <div className="site-shell relative z-10">
 
         {/* Section header + Mascot showcase card */}
         <div
@@ -79,16 +79,16 @@ export default function Advantage() {
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3 mb-5">
               <div className="yellow-bar" />
-              <span style={{ fontSize: '0.6875rem', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', fontFamily: 'Inter, sans-serif' }}>
+              <span style={{ fontSize: '0.6875rem', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', fontFamily: 'Inter, sans-serif' }}>
                 The SATBOND Advantage
               </span>
             </div>
             <h2
               className="heading-section"
-              style={{ fontSize: 'clamp(36px, 5vw, 58px)', color: '#fff', lineHeight: 1.05 }}
+              style={{ fontSize: 'var(--section-title)', color: '#fff', lineHeight: 1.05 }}
             >
               MIGHTY STRENGTH.<br />
-              <span className="text-[#FFD900]">UNBEATABLE HOLD.</span>
+              <span className="text-brand-yellow">UNBEATABLE HOLD.</span>
             </h2>
             <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
               Engineered with extreme tensile power. SATBOND creates molecular bonds built to withstand heavy mechanical load, vibration, and extreme Indian weather.
@@ -97,23 +97,23 @@ export default function Advantage() {
 
           {/* Elephant Mascot Card right */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative group p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-[#041A38]/90 to-[#082B59]/90 border border-amber-400/30 shadow-2xl backdrop-blur-md max-w-[340px] w-full flex flex-col items-center text-center overflow-hidden">
+            <div className="relative group p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-navy-deep/90 to-navy/90 border border-brand-yellow/30 shadow-2xl backdrop-blur-md max-w-[340px] w-full flex flex-col items-center text-center overflow-hidden">
               
               {/* Radial glow background behind mascot */}
-              <div className="absolute inset-0 bg-radial from-amber-400/10 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-radial from-brand-yellow/10 via-transparent to-transparent pointer-events-none" />
 
               {/* Mascot image */}
               <div className="relative z-10 w-full max-w-[220px] aspect-square flex items-center justify-center p-2 transform group-hover:scale-105 transition-transform duration-500">
-                <img
+                <img loading="lazy" onError={event => { event.currentTarget.hidden = true }}
                   src="/mascot-elephant.jpg"
                   alt="SATBOND Mighty Mascot Elephant"
-                  className="w-full h-full object-contain rounded-xl drop-shadow-[0_16px_32px_rgba(255,217,0,0.25)]"
+                  className="w-full h-full object-contain rounded-xl drop-shadow-[0_16px_32px_rgba(253,210,4,0.25)]"
                 />
               </div>
 
               {/* Mascot badge title */}
               <div className="relative z-10 mt-3 pt-3 border-t border-white/10 w-full">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD900] text-[#041A38] text-[11px] font-extrabold tracking-wider uppercase font-['Manrope'] mb-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-yellow text-navy-deep text-[11px] font-extrabold tracking-wider uppercase font-['Manrope'] mb-1">
                   💪 Elephant Hold Power
                 </div>
                 <div className="text-xs text-slate-300 font-medium">
@@ -130,13 +130,11 @@ export default function Advantage() {
         >
           {BENEFITS.map((b, i) => (
             <div
-              key={b.id}
+              key={b.id} className="benefit"
               onMouseEnter={() => setHovered(b.id)}
               onMouseLeave={() => setHovered(null)}
               style={{
-                padding: '2.5rem 2rem',
-                borderRight: (i % 3 !== 2) ? '1px solid rgba(255,255,255,0.07)' : 'none',
-                borderBottom: (i < 3) ? '1px solid rgba(255,255,255,0.07)' : 'none',
+                padding: 'clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem)',
                 background: hovered === b.id ? 'rgba(255,255,255,0.03)' : 'transparent',
                 transition: 'background 0.3s',
                 cursor: 'default',
@@ -147,10 +145,10 @@ export default function Advantage() {
                 style={{
                   fontFamily: 'Manrope, sans-serif',
                   fontWeight: 900,
-                  fontSize: '72px',
+                  fontSize: 'clamp(40px, 6vw, 68px)',
                   lineHeight: 1,
                   letterSpacing: '-0.04em',
-                  color: hovered === b.id ? '#FFD900' : 'rgba(255,255,255,0.06)',
+                  color: hovered === b.id ? 'var(--color-brand-yellow)' : 'rgba(255,255,255,0.20)',
                   transition: 'color 0.35s',
                   marginBottom: '1.25rem',
                   userSelect: 'none',
@@ -163,7 +161,7 @@ export default function Advantage() {
               <div
                 style={{
                   height: '1.5px',
-                  background: '#FFD900',
+                  background: 'var(--color-brand-yellow)',
                   marginBottom: '1.25rem',
                   transformOrigin: 'left center',
                   width: hovered === b.id ? '100%' : '28px',
@@ -189,7 +187,7 @@ export default function Advantage() {
               <p
                 style={{
                   fontSize: '0.875rem',
-                  color: 'rgba(255,255,255,0.5)',
+                  color: 'rgba(255,255,255,0.72)',
                   lineHeight: 1.7,
                   transition: 'opacity 0.3s',
                   opacity: hovered === b.id ? 0.8 : 0.5,

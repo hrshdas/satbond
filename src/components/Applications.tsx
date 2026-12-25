@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { useInView } from '../hooks/useInView'
 
-const APPS = [
+export const APPS = [
   {
     id: 'wood',
     label: 'Wood & MDF',
     description:
       'Clean, reliable bonding for furniture, cabinetry and professional woodworking. SATBOND delivers the precision and hold that master craftsmen demand.',
-    product: 'Woodfill / One Drop',
+    product: 'HV Gel / Woodfill',
     image: 'https://images.unsplash.com/photo-1621295693450-080546d2ec8e?w=1200&h=800&fit=crop&auto=format',
   },
   {
@@ -15,7 +15,7 @@ const APPS = [
     label: 'Footwear',
     description:
       'Reliable adhesive performance for footwear manufacturing and repair. Bonds leather, rubber and synthetic materials with lasting, flexible strength.',
-    product: 'One Drop / HV Gel',
+    product: 'Shoe Grade',
     image: 'https://images.unsplash.com/photo-1563433337461-5b65f0834f3a?w=1200&h=800&fit=crop&auto=format',
   },
   {
@@ -54,13 +54,13 @@ const APPS = [
 
 export default function Applications() {
   const [active, setActive] = useState(0)
-  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true)
+  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 && window.innerHeight >= 840 : true)
   const userInteractedRef = useRef<number>(0)
   const sectionRef = useRef<HTMLElement>(null)
   const { ref, inView } = useInView()
 
   useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024)
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024 && window.innerHeight >= 840)
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
@@ -113,7 +113,7 @@ export default function Applications() {
 
       window.scrollTo({
         top: targetScroll,
-        behavior: 'smooth',
+        behavior: 'auto',
       })
     }
   }
@@ -135,10 +135,10 @@ export default function Applications() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: isDesktop ? '1.5rem 0' : '4rem 0',
+          padding: isDesktop ? '4.5rem 0 0' : 'var(--section-space) 0',
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-14 w-full">
+        <div className="site-shell">
 
           {/* Header */}
           <div className={`reveal ${inView ? 'in-view' : ''}`} style={{ marginBottom: '2.5rem' }}>
@@ -146,7 +146,7 @@ export default function Applications() {
               <div className="yellow-bar" />
               <span className="eyebrow">Where SATBOND Works</span>
             </div>
-            <h2 className="heading-section" style={{ fontSize: 'clamp(36px, 4.5vw, 54px)', color: '#082B59' }}>
+            <h2 className="heading-section" style={{ fontSize: 'var(--section-title)', color: 'var(--color-navy)' }}>
               BUILT FOR THE REAL WORLD.
             </h2>
           </div>
@@ -155,7 +155,7 @@ export default function Applications() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: isDesktop ? '300px 1fr' : '1fr',
+              gridTemplateColumns: isDesktop ? '300px 1fr' : 'minmax(0, 1fr)',
               gap: '1.75rem',
               alignItems: 'stretch',
             }}
@@ -167,13 +167,13 @@ export default function Applications() {
               <div
                 style={{
                   position: 'relative',
-                  display: 'flex',
-                  flexDirection: 'column',
+                  display: 'grid',
+                  gridTemplateRows: `repeat(${APPS.length}, 1fr)`,
                   background: '#fff',
-                  border: '1px solid rgba(8,43,89,0.09)',
+                  border: '1px solid rgba(3,59,159,0.09)',
                   borderRadius: '6px',
                   overflow: 'hidden',
-                  boxShadow: '0 4px 20px rgba(8,43,89,0.04)',
+                  boxShadow: '0 4px 20px rgba(3,59,159,0.04)',
                 }}
               >
                 {/* Sliding Navy Highlight Box */}
@@ -184,7 +184,7 @@ export default function Applications() {
                     left: 0,
                     right: 0,
                     height: `${100 / APPS.length}%`,
-                    background: '#082B59',
+                    background: 'var(--color-navy)',
                     transform: `translateY(${active * 100}%)`,
                     transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
                     pointerEvents: 'none',
@@ -195,6 +195,7 @@ export default function Applications() {
                 {APPS.map((app, i) => (
                   <button
                     key={app.id}
+                    id={`application-${app.id}`} aria-pressed={active === i}
                     onClick={() => handleSelect(i)}
                     style={{
                       position: 'relative',
@@ -206,7 +207,7 @@ export default function Applications() {
                       background: 'transparent',
                       cursor: 'pointer',
                       border: 'none',
-                      borderBottom: i < APPS.length - 1 ? '1px solid rgba(8,43,89,0.07)' : 'none',
+                      borderBottom: i < APPS.length - 1 ? '1px solid rgba(3,59,159,0.07)' : 'none',
                       textAlign: 'left',
                       width: '100%',
                       transition: 'color 0.3s ease',
@@ -218,7 +219,7 @@ export default function Applications() {
                           fontSize: '0.5625rem',
                           letterSpacing: '0.14em',
                           textTransform: 'uppercase',
-                          color: i === active ? '#FFD900' : '#667085',
+                          color: i === active ? 'var(--color-brand-yellow)' : '#667085',
                           marginBottom: '2px',
                           fontFamily: 'Inter, sans-serif',
                           transition: 'color 0.3s ease',
@@ -231,7 +232,7 @@ export default function Applications() {
                         style={{
                           fontSize: '0.875rem',
                           fontWeight: 700,
-                          color: i === active ? '#ffffff' : '#082B59',
+                          color: i === active ? '#ffffff' : 'var(--color-navy)',
                           fontFamily: 'Manrope, sans-serif',
                           letterSpacing: '-0.01em',
                           transition: 'color 0.3s ease',
@@ -246,7 +247,7 @@ export default function Applications() {
                       viewBox="0 0 14 14"
                       fill="none"
                       style={{
-                        color: i === active ? '#FFD900' : 'rgba(8,43,89,0.3)',
+                        color: i === active ? 'var(--color-brand-yellow)' : 'rgba(3,59,159,0.3)',
                         transform: i === active ? 'translateX(4px)' : 'translateX(0)',
                         transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1), color 0.35s ease',
                       }}
@@ -257,19 +258,20 @@ export default function Applications() {
                 ))}
               </div>
             ) : (
-              /* Mobile horizontal tab pills */
-              <div className="flex flex-row overflow-x-auto gap-2 p-1.5 bg-white border border-slate-200 rounded-lg shadow-sm no-scrollbar">
+              /* Compact application selector */
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
                 {APPS.map((app, i) => (
                   <button
                     key={app.id}
+                    id={`application-${app.id}`} aria-pressed={active === i}
                     onClick={() => handleSelect(i)}
-                    className={`flex-shrink-0 px-4 py-2.5 rounded-md text-xs font-bold transition-all ${
+                    className={`flex items-center text-left px-2 sm:px-4 min-h-12 rounded-lg text-xs font-bold transition-all ${
                       i === active
-                        ? 'bg-[#082B59] text-white shadow-sm'
+                        ? 'bg-navy text-white shadow-sm'
                         : 'bg-transparent text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <span className={i === active ? 'text-[#FFD900] mr-1.5' : 'text-slate-400 mr-1.5'}>
+                    <span className={i === active ? 'text-brand-yellow mr-1.5' : 'text-slate-400 mr-1.5'}>
                       0{i + 1}
                     </span>
                     {app.label}
@@ -284,14 +286,14 @@ export default function Applications() {
                 position: 'relative',
                 borderRadius: '6px',
                 overflow: 'hidden',
-                minHeight: '440px',
-                background: '#082B59',
-                boxShadow: '0 16px 40px rgba(8,43,89,0.12)',
+                minHeight: 'clamp(380px, 52vw, 460px)',
+                background: 'var(--color-navy)',
+                boxShadow: '0 16px 40px rgba(3,59,159,0.12)',
               }}
             >
               {/* Background images with cross-fade & smooth scale */}
               {APPS.map((app, i) => (
-                <img
+                <img loading="lazy" onError={event => { event.currentTarget.hidden = true }}
                   key={app.id}
                   src={app.image}
                   alt={app.label}
@@ -314,7 +316,7 @@ export default function Applications() {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(to top, rgba(4,26,56,0.95) 0%, rgba(4,26,56,0.45) 55%, rgba(4,26,56,0.15) 100%)',
+                  background: 'linear-gradient(to top, rgba(3,38,107,0.95) 0%, rgba(3,38,107,0.45) 55%, rgba(3,38,107,0.15) 100%)',
                 }}
               />
 
@@ -325,13 +327,13 @@ export default function Applications() {
                   bottom: 0,
                   left: 0,
                   right: 0,
-                  padding: '2.5rem',
+                  padding: 'clamp(1.1rem, 5vw, 2.5rem)',
                   zIndex: 2,
                 }}
               >
                 <div className="flex items-center gap-2 mb-3">
-                  <div style={{ width: '20px', height: '2px', background: '#FFD900' }} />
-                  <span style={{ fontSize: '0.5625rem', letterSpacing: '0.22em', color: '#FFD900', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif', fontWeight: 700 }}>
+                  <div style={{ width: '20px', height: '2px', background: 'var(--color-brand-yellow)' }} />
+                  <span style={{ fontSize: '0.5625rem', letterSpacing: '0.22em', color: 'var(--color-brand-yellow)', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif', fontWeight: 700 }}>
                     Application 0{active + 1}
                   </span>
                 </div>
@@ -365,6 +367,7 @@ export default function Applications() {
                 </p>
                 <div
                   key={`prod-${current.id}`}
+                  className="max-sm:flex-col max-sm:!items-start max-sm:!gap-1"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -372,11 +375,11 @@ export default function Applications() {
                     animation: 'fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.16s both',
                   }}
                 >
-                  <span style={{ fontSize: '0.5625rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif' }}>
+                  <span style={{ fontSize: '0.5625rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.72)', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif' }}>
                     Recommended Formula
                   </span>
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFD900', fontFamily: 'Manrope, sans-serif' }}>
-                    {current.product}
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-brand-yellow)', fontFamily: 'Manrope, sans-serif' }}>
+                    {current.id === 'footwear' ? <a href="#shoe-grade" className="underline underline-offset-4">{current.product} ↗</a> : current.product}
                   </span>
                 </div>
               </div>
@@ -390,7 +393,7 @@ export default function Applications() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem',
-                  background: 'rgba(4,26,56,0.65)',
+                  background: 'rgba(3,38,107,0.65)',
                   backdropFilter: 'blur(10px)',
                   padding: '0.35rem 0.85rem',
                   borderRadius: '16px',
@@ -403,7 +406,7 @@ export default function Applications() {
                     style={{
                       height: '100%',
                       width: `${((active + 1) / APPS.length) * 100}%`,
-                      background: '#FFD900',
+                      background: 'var(--color-brand-yellow)',
                       transition: 'width 0.4s ease',
                     }}
                   />

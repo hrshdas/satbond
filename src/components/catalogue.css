@@ -1,0 +1,77 @@
+.catalogue-cover {
+  box-shadow: 2px 2px white, 3px 3px #bdc7d4, 5px 5px white, 6px 6px #bdc7d4, 0 24px 46px -14px #03266b59;
+  transition: transform .45s var(--ease-out);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .catalogue-cover:hover { transform: perspective(1000px) rotateY(-6deg) translateY(-5px); }
+}
+html:has(.catalogue-dialog[open]) { overflow: hidden; }
+.catalogue-dialog {
+  margin: auto;
+  width: min(94vw, 860px);
+  height: min(94dvh, 1100px);
+  max-height: 100dvh;
+  max-width: 100vw;
+  border-radius: 16px;
+  background: var(--color-navy);
+  color: white;
+  overflow: hidden;
+}
+.catalogue-dialog::backdrop { background: #021225cf; backdrop-filter: blur(8px); }
+.catalogue-dialog[open] { animation: gallery-in .3s var(--ease-out); }
+.reader-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #dce4ee;
+  container-type: size;
+  padding: 12px;
+  display: flex;
+}
+.reader-sheet {
+  flex: none;
+  margin: auto;
+  position: relative;
+  width: min(100cqw, 70.66cqh);
+  aspect-ratio: 595 / 842;
+  box-shadow: 0 6px 18px #03266b33;
+  perspective: 1500px;
+  background: white;
+}
+.reader-viewport[data-zoom=true] .reader-sheet { width: max(150cqw, 760px); }
+.reader-sheet img, .turning-sheet { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turning-sheet {
+  transform-origin: left center;
+  animation: flip-sheet .62s cubic-bezier(.4,0,.15,1) both;
+  background: white;
+  box-shadow: 10px 0 22px #03266b38;
+}
+.turn-back { animation-direction: reverse; }
+.turning-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#03266b0d,transparent 40%,#03266b30 88%,#fff3);
+}
+@keyframes flip-sheet {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-90deg); }
+}
+.reader-control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.reader-control:hover:not(:disabled) { background: #ffffff20; }
+.reader-control:disabled { opacity: .35; cursor: default; }
+@media (max-width: 640px), (max-height: 520px) {
+  .catalogue-dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+  .reader-viewport { padding: 6px; }
+}
