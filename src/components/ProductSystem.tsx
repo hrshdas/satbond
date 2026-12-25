@@ -89,7 +89,7 @@ export default function ProductSystem({
 
   const product = PRODUCTS[activeIdx]
   const size = packProps.choices[product.name]?.pack
-  const packImage = (size && product.packImages?.[size]) || product.images[0][0]
+  const packImage = (size && product.packImages?.[size]) || (product.primaryImage ?? product.images[0])[0]
   useEffect(() => onProduct(product.name), [product.name, onProduct])
 
   return (

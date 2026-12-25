@@ -5,6 +5,7 @@ export type Product = {
   packs?: string[]
   uses: string[]
   images: [string, string][]
+  primaryImage?: [string, string]
   packImages?: Record<string, string>
   note?: string
 }
@@ -13,6 +14,7 @@ export const PRODUCTS: Product[] = [
   {
     tab: "V7 Multi Purpose",
     name: "V7 Multi Purpose",
+    primaryImage: ["v7-hero", "20 ml yellow-cap bottle and V7 box"],
     description:
       "One Drop Instant Adhesive bonds in seconds. The precision nozzle helps control each drop for strong, water-resistant bonds across different materials.",
     packs: ["20 ml · ₹90", "50 ml · ₹195"],

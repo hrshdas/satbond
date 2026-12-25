@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react"
 import { PRODUCTS, imageUrl } from "../products"
 
 const slides = [
-  ...PRODUCTS.map(({ name, images }) => ({
+  ...PRODUCTS.map(({ name, images, primaryImage = images[0] }) => ({
     name,
-    src: imageUrl(images[0][0]),
-    alt: images[0][1],
+    src: imageUrl(primaryImage[0]),
+    alt: primaryImage[1],
   })),
   {
     name: "Shoe Grade",

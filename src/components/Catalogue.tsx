@@ -116,7 +116,7 @@ export default function Catalogue({ ref: handle }: { ref: Ref<CatalogueHandle> }
             </button>
             <Download />
           </div>
-          <p className="mt-4 text-xs text-slate-500">PDF · {pages.length} pages · 5.2 MB</p>
+          <p className="mt-4 text-xs text-slate-500">PDF · {pages.length} pages · 5.1 MB</p>
           <a
             href="#products"
             className="mt-5 inline-block text-sm font-semibold text-navy underline underline-offset-4"
